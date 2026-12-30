@@ -86,8 +86,8 @@ describe("POST /api/contact", () => {
     expect(String(url)).toBe("https://api.resend.com/emails");
     const sent = JSON.parse(String(init?.body));
     expect(sent).toMatchObject({
-      from: "Portfolio <onboarding@resend.dev>",
-      to: "owner@example.com",
+      from: "Portfolio Contact <onboarding@resend.dev>",
+      to: ["owner@example.com"],
       reply_to: "asha@example.com",
       subject: "Portfolio message from Asha Rao",
     });
@@ -128,8 +128,23 @@ describe("POST /api/contact", () => {
     expect((await post(valid, { "x-forwarded-for": "203.0.113.6" })).status).toBe(200);
   });
 
-  it("never claims success when the key is missing", async () => {
-    vi.stubEnv("RESEND_API_KEY", "");
+  it("trims whitespace around Resend environment variables", async () => {
+    vi.stubEnv("RESEND_API_KEY", "  re_trimmed  ");
+    vi.stubEnv("CONTACT_TO_EMAIL", "  abhed10601@gmail.com  ");
+    vi.stubEnv("CONTACT_FROM_EMAIL", "  Portfolio Contact <onboarding@resend.dev>  ");
+    const response = await post(valid);
+    expect(response.status).toBe(200);
+    const [, init] = fetchMock.mock.calls[0];
+    const headers = new Headers(init?.headers);
+    expect(headers.get("Authorization")).toBe("Bearer re_trimmed");
+    expect(JSON.parse(String(init?.body))).toMatchObject({
+      from: "Portfolio Contact <onboarding@resend.dev>",
+      to: ["abhed10601@gmail.com"],
+    });
+  });
+
+  it("never claims success when the key is missing or whitespace", async () => {
+    vi.stubEnv("RESEND_API_KEY", "   ");
     const response = await post(valid);
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ ok: false, code: "not_configured" });
