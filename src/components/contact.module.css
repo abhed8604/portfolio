@@ -1,0 +1,20 @@
+.contact {
+  height: auto;
+  min-height: 150vh;
+}
+
+@media (max-width: 859px) {
+  /* The form can be taller than the screen, so let it scroll instead of pinning it. */
+  .contact {
+    min-height: 0;
+  }
+
+  .contact > div {
+    position: relative;
+  }
+
+  /* Leaves room for the letter box above the form, even on short phones. */
+  .contact .panel {
+    margin-top: 40svh;
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "abhed-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "resend": "^6.51.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5",
+    "vitest": "^4"
+  }
+}

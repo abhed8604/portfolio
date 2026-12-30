@@ -1,0 +1,81 @@
+/* A tall scroll chapter. Its .pin holds still while the steps go by. */
+.chapter {
+  position: relative;
+  z-index: 3;
+  /* One screen to read, then room for each step. */
+  height: calc(100vh + var(--steps, 1) * 62vh);
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  width: calc(var(--edge) + min(41vw, 640px));
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header) + 8px) 0 32px var(--edge);
+}
+
+.panel {
+  display: contents;
+}
+
+@media (max-height: 760px) and (min-width: 860px) {
+  .pin {
+    gap: 20px;
+  }
+
+  .pin h2 {
+    width: 84%;
+  }
+}
+
+/* On phones the text sits on solid colour below the blocks, so the two never mix. */
+@media (max-width: 859px) {
+  .pin {
+    justify-content: flex-end;
+    gap: 0;
+    width: 100%;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px var(--gutter) max(20px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--ground) 30px);
+    pointer-events: auto;
+  }
+
+  .panel p {
+    font-size: 16px;
+    line-height: 1.42;
+  }
+}
+
+/* Short phones, or tall ones with the browser bars showing. */
+@media (max-width: 859px) and (max-height: 740px) {
+  .panel {
+    gap: 12px;
+  }
+
+  .panel h2 {
+    width: 76%;
+  }
+}
+
+/* Too short to pin, such as a phone on its side: the text scrolls past, then the scenes play. */
+@media (max-height: 540px) {
+  .pin {
+    position: relative;
+  }
+
+  .panel {
+    padding-top: calc(var(--header) + 16px);
+  }
+}

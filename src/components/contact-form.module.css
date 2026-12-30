@@ -1,0 +1,132 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 11px 14px;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.field textarea {
+  display: block;
+  min-height: 140px;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.field [aria-invalid] {
+  border-color: var(--danger);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.field [readonly] {
+  opacity: 0.7;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.actions button {
+  flex: none;
+  min-width: 156px;
+}
+
+.actions button[aria-disabled="true"] {
+  background: color-mix(in srgb, var(--fg) 82%, var(--ground));
+  color: var(--on-fg);
+  cursor: progress;
+}
+
+.status {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.sent {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.sent h3 {
+  font-size: clamp(28px, 2.8vw, 42px);
+}
+
+.sent h3:focus-visible {
+  outline: none;
+}
+
+.sent p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 859px) {
+  .form {
+    gap: 12px;
+  }
+
+  /* Anything under 16px makes iPhones zoom in on focus. */
+  .field input,
+  .field textarea {
+    font-size: 16px;
+  }
+
+  .field textarea {
+    min-height: 104px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 420px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}

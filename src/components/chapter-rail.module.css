@@ -1,0 +1,56 @@
+.rail {
+  position: fixed;
+  top: 50%;
+  right: 14px;
+  z-index: 4;
+  display: grid;
+  justify-items: end;
+  transform: translateY(-50%);
+}
+
+.rail a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+
+.block {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  transition: transform 0.2s;
+}
+
+.rail a[aria-current] .block {
+  background: var(--ink);
+  transform: scale(1.35);
+}
+
+.label {
+  position: absolute;
+  right: 36px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rail a:hover .label,
+.rail a:focus-visible .label {
+  opacity: 1;
+}
+
+@media (max-width: 859px), (max-height: 480px) {
+  .rail {
+    display: none;
+  }
+}

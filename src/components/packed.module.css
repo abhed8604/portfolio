@@ -1,0 +1,36 @@
+.packed {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  width: 100%;
+  font-family: var(--font-display), "Arial Black", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.line,
+.probe {
+  white-space: nowrap;
+}
+
+.line {
+  display: block;
+  /* A close guess until the real widths are measured. */
+  font-size: calc(100cqi / (var(--letters) * 0.68));
+  font-stretch: 68%;
+  line-height: 0.72;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Sized from the block, not the line, so the gaps between lines are equal. */
+.line + .line {
+  margin-top: 2.2cqi;
+}
+
+.probe {
+  position: absolute;
+  visibility: hidden;
+  transition: none;
+  font-size: 100px;
+}

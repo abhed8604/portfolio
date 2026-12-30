@@ -1,0 +1,178 @@
+.about {
+  position: relative;
+  z-index: 3;
+}
+
+.content {
+  display: grid;
+  gap: 28px;
+  width: calc(var(--edge) + min(48vw, 740px));
+  padding: 24vh 0 26vh var(--edge);
+}
+
+.content h3 {
+  margin-top: 52px;
+}
+
+.timeline,
+.skills ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-top: 2px solid var(--fg);
+}
+
+.date {
+  font-size: var(--small);
+  line-height: 1.75;
+}
+
+.timeline strong,
+.skill strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Skills down the side, projects across the top, a block wherever they meet. */
+.skills {
+  --cell: 74px;
+}
+
+.columns,
+.skills li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(4, var(--cell));
+}
+
+.columns {
+  padding-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.columns span {
+  align-self: end;
+  padding: 0 4px;
+}
+
+.columns span:first-child {
+  grid-column: 2;
+}
+
+.skills li {
+  border-top: 2px solid var(--fg);
+}
+
+.skill {
+  padding: 14px 16px 14px 0;
+}
+
+.skill p {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.skills li a {
+  display: grid;
+  place-items: center;
+}
+
+.block {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  background: var(--fg);
+  transition: background-color 0.15s;
+}
+
+.skills li a:hover .block {
+  background: color-mix(in srgb, var(--fg) 72%, var(--ground));
+}
+
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 1100px) and (min-width: 860px) {
+  .skills {
+    --cell: 48px;
+  }
+
+  .columns {
+    font-size: 12px;
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 859px) {
+  .content {
+    width: 100%;
+    padding: 60svh var(--gutter) 56px;
+    background: linear-gradient(transparent 50svh, var(--ground) 55svh);
+  }
+
+  .content h3 {
+    margin-top: 32px;
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .columns,
+  .unused {
+    display: none;
+  }
+
+  .skills li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+    padding: 14px 0 8px;
+  }
+
+  .skill {
+    flex: 1 0 100%;
+    padding: 0;
+  }
+
+  .skills li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0;
+    font-size: var(--small);
+  }
+
+  .block {
+    width: 14px;
+    height: 14px;
+  }
+
+  .label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}

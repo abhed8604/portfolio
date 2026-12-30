@@ -1,0 +1,170 @@
+:root {
+  color-scheme: light;
+  --ink: #1b1233;
+  --paper: #ffffff;
+  --danger: #8f1108;
+
+  /* Live colours. The 3D stage blends them from chapter to chapter. */
+  --ground: #ffb71b;
+  --fg: var(--ink);
+  --on-fg: var(--paper);
+
+  --gutter: max(5vw, 18px);
+  /* Lines the text up with the header on very wide screens. */
+  --edge: max(var(--gutter), calc((100vw - 1560px) / 2));
+  --header: 72px;
+
+  --small: 15px;
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--fg);
+  font: 17px/1.5 var(--font-text), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--fg) 15%, transparent);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+h3 {
+  font: 800 26px/1.05 var(--font-display), system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  max-width: 36em;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 2px;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--on-fg);
+}
+
+:focus-visible {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lead {
+  font-size: clamp(18px, 1.45vw, 21px);
+  line-height: 1.42;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  background: var(--fg);
+  color: var(--on-fg);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.button:hover,
+.button.outline {
+  background: transparent;
+  color: var(--fg);
+}
+
+.button.outline {
+  min-height: 46px;
+  padding: 0 18px;
+}
+
+.button.outline:hover {
+  background: var(--fg);
+  color: var(--on-fg);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration-thickness: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

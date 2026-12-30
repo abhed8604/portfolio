@@ -1,0 +1,156 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  height: var(--header);
+  padding: 0 var(--edge);
+  background: var(--ground);
+}
+
+/* The opening screen shows the name in full, and lets blocks fall past the header. */
+.header[data-top] {
+  background: none;
+}
+
+.header[data-top] > .name {
+  visibility: hidden;
+}
+
+.name {
+  font: 800 18px/1 var(--font-display), system-ui, sans-serif;
+  font-stretch: 90%;
+  white-space: nowrap;
+}
+
+a.name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 2px;
+  margin: 0 -12px 0 auto;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  font-size: var(--small);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  background: color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+.nav a[aria-current] {
+  background: var(--fg);
+  color: var(--on-fg);
+}
+
+.skip {
+  position: absolute;
+  top: 10px;
+  left: var(--edge);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--radius);
+  background: var(--fg);
+  color: var(--on-fg);
+  font-weight: 600;
+  transform: translateY(-80px);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.menuButton {
+  display: none;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--fg);
+  border-radius: var(--radius);
+  background: none;
+  font-size: var(--small);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--gutter) max(20px, env(safe-area-inset-bottom));
+  border: 0;
+  background: var(--ground);
+  color: var(--fg);
+  overscroll-behavior: contain;
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.menuTop {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--header);
+}
+
+.menuLinks {
+  display: grid;
+  margin: auto 0;
+}
+
+.menuLinks a {
+  display: flex;
+  align-items: center;
+  min-height: clamp(48px, 9.5dvh, 76px);
+  font: 800 clamp(26px, 8.4vw, 44px) / 1 var(--font-display), system-ui, sans-serif;
+  font-stretch: 78%;
+  text-decoration: none;
+}
+
+.menuLinks a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+}
+
+@media (max-width: 1023px) {
+  .nav {
+    display: none;
+  }
+
+  .menuButton {
+    display: block;
+  }
+}
+
+@media (max-width: 859px) {
+  .header {
+    --header: 64px;
+  }
+}
